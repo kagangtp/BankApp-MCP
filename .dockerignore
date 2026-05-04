@@ -1,0 +1,7 @@
+bin/
+obj/
+.git
+.env
+*.user
+*.suo
+.DS_Store

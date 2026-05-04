@@ -1,0 +1,6 @@
+@StandaloneMcpServer_HostAddress = http://localhost:5118
+
+GET {{StandaloneMcpServer_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

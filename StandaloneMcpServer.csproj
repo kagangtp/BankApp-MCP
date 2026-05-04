@@ -4,6 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <DefaultItemExcludes>$(DefaultItemExcludes);deps/**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>
@@ -16,9 +17,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\BankApp-App-V2\IlkProjem.BLL\IlkProjem.BLL.csproj" />
-    <ProjectReference Include="..\BankApp-App-V2\IlkProjem.DAL\IlkProjem.DAL.csproj" />
-    <ProjectReference Include="..\BankApp-App-V2\IlkProjem.Core\IlkProjem.Core.csproj" />
+    <ProjectReference Include="deps\BankApp-App-V2\IlkProjem.BLL\IlkProjem.BLL.csproj" />
+    <ProjectReference Include="deps\BankApp-App-V2\IlkProjem.DAL\IlkProjem.DAL.csproj" />
+    <ProjectReference Include="deps\BankApp-App-V2\IlkProjem.Core\IlkProjem.Core.csproj" />
   </ItemGroup>
 
 </Project>

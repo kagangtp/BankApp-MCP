@@ -3,22 +3,19 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
 # 1. Copy project files for restore (caching layer)
-COPY ["BankApp-MCP/StandaloneMcpServer.csproj", "BankApp-MCP/"]
-COPY ["BankApp-App-V2/IlkProjem.BLL/IlkProjem.BLL.csproj", "BankApp-App-V2/IlkProjem.BLL/"]
-COPY ["BankApp-App-V2/IlkProjem.Core/IlkProjem.Core.csproj", "BankApp-App-V2/IlkProjem.Core/"]
-COPY ["BankApp-App-V2/IlkProjem.DAL/IlkProjem.DAL.csproj", "BankApp-App-V2/IlkProjem.DAL/"]
+COPY ["StandaloneMcpServer.csproj", "./"]
+COPY ["deps/BankApp-App-V2/IlkProjem.BLL/IlkProjem.BLL.csproj", "deps/BankApp-App-V2/IlkProjem.BLL/"]
+COPY ["deps/BankApp-App-V2/IlkProjem.Core/IlkProjem.Core.csproj", "deps/BankApp-App-V2/IlkProjem.Core/"]
+COPY ["deps/BankApp-App-V2/IlkProjem.DAL/IlkProjem.DAL.csproj", "deps/BankApp-App-V2/IlkProjem.DAL/"]
 
 # 2. Restore dependencies
-RUN dotnet restore "BankApp-MCP/StandaloneMcpServer.csproj"
+RUN dotnet restore "StandaloneMcpServer.csproj"
 
 # 3. Copy all source files
-COPY BankApp-MCP/ BankApp-MCP/
-COPY BankApp-App-V2/IlkProjem.BLL/ BankApp-App-V2/IlkProjem.BLL/
-COPY BankApp-App-V2/IlkProjem.Core/ BankApp-App-V2/IlkProjem.Core/
-COPY BankApp-App-V2/IlkProjem.DAL/ BankApp-App-V2/IlkProjem.DAL/
+COPY . .
 
 # 4. Publish
-RUN dotnet publish "BankApp-MCP/StandaloneMcpServer.csproj" -c Release -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "StandaloneMcpServer.csproj" -c Release -o /app/publish /p:UseAppHost=false
 
 # ---- Runtime Stage ----
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime

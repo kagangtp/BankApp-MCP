@@ -1,0 +1,3 @@
+[submodule "deps/BankApp-App-V2"]
+	path = deps/BankApp-App-V2
+	url = https://github.com/kagangtp/BankApp-App-V2.git
